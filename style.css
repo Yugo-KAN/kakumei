@@ -1,0 +1,186 @@
+:root {
+  --bg-color: #050505; /* 漆黒に近い背景 */
+  --card-bg: rgba(30, 30, 30, 0.75); /* 透かしを見せるための半透明なカード */
+  --text-main: #f0f0f0;
+  --text-muted: #aaaaaa;
+  --accent: #d32f2f; /* 革命を象徴する深い赤 */
+  --accent-hover: #b71c1c;
+  --border-color: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  font-family: 'Helvetica Neue', 'Segoe UI', serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* =========================================
+   透かし構造 (Watermark Background)
+========================================= */
+.watermark-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* 著作権フリー画像（Unsplash） */
+  background-image: url('https://images.unsplash.com/photo-1582234372722-50d7ccc30ebd?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15; /* ここで透かしの濃さを調整 */
+  z-index: -1; /* 全てのコンテンツの背面に配置 */
+  pointer-events: none;
+  filter: grayscale(80%) contrast(1.2); /* 重厚感を出すためのフィルター */
+}
+
+/* ヘッダーとロゴ */
+.main-header {
+  background: rgba(15, 15, 15, 0.95);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--accent);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+}
+
+.site-logo {
+  height: 60px;
+  width: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 2px solid var(--accent);
+  background-color: #fff; /* 背景が透過の場合の保護 */
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.main-header nav a {
+  color: var(--text-main);
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+  text-transform: uppercase;
+}
+
+.main-header nav a:hover,
+.main-header nav a.active {
+  color: var(--accent);
+}
+
+/* コンテナとヒーローセクション */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 60px 20px;
+  margin-bottom: 40px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero-section h2 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+  color: var(--text-main);
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+}
+
+/* カードグリッド */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* カードデザイン（ガラスのような半透明仕様） */
+.card {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  backdrop-filter: blur(5px);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+
+  /* --- ここからが重要：ボタンを下揃えにする設定 --- */
+  display: flex;
+  flex-direction: column; /* 中身を縦に並べる */
+  height: 100%;           /* グリッド内で高さを統一する */
+}
+
+/* カード内の文章（pタグ）を伸縮させる */
+.card p {
+  flex-grow: 1;           /* 余ったスペースをこの要素が埋める */
+  margin-bottom: 20px;    /* ボタンとの間に余白を作る */
+}
+
+/* ボタンのスタイル（余計なマージンをリセット） */
+.card .btn-primary {
+  margin-top: auto;       /* 自動的に一番下へ押し出す */
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.card img.card-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 2px;
+  margin-bottom: 15px;
+  filter: grayscale(30%);
+}
+
+.btn-primary {
+  display: inline-block;
+  margin-top: auto;
+  padding: 10px 20px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  text-align: center;
+  transition: background 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}

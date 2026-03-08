@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resistance Monitor - Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <h1>Resistance Monitor</h1>
+    <nav>
+      <a href="index.html" style="color: #d32f2f;">⬅ 過去の革命家へ</a>
+      <a href="index2.html" class="active">Map & News</a>
+      <a href="activists2.html">Activists</a>
+      <a href="post2.html">Post</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h2>🌍 Global Resistance Map</h2>
+      <p>世界中の活動家の拠点を可視化</p>
+    </div>
+    <div id="map" class="map-container"></div>
+
+    <div class="section-header" style="margin-top: 50px;">
+      <h2>📰 Latest News</h2>
+      <p>活動家に関する最新の投稿</p>
+    </div>
+    <div id="newsContainer" class="card-grid"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script2.js"></script>
+
+</body>
+</html>

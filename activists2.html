@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resistance Monitor - Activists</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <h1>Resistance Monitor</h1>
+    <nav>
+      <a href="index.html" style="color: #d32f2f;">⬅ 過去の革命家へ</a>
+      <a href="index2.html" class="active">Map & News</a>
+      <a href="activists2.html">Activists</a>
+      <a href="post2.html">Post</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="filter-section">
+      <select id="countryFilter">
+        <option value="all">すべての国・地域</option>
+        <option value="afghanistan">アフガニスタン</option>
+        <option value="usa">アメリカ</option>
+        <option value="iraq">イラク</option>
+        <option value="iran">イラン</option>
+        <option value="uganda">ウガンダ</option>
+        <option value="saudi_arabia">サウジアラビア</option>
+        <option value="sweden">スウェーデン</option>
+        <option value="pakistan">パキスタン</option>
+        <option value="philippines">フィリピン</option>
+        <option value="brazil">ブラジル</option>
+        <option value="venezuela">ベネズエラ</option>
+        <option value="belarus">ベラルーシ</option>
+        <option value="russia">ロシア</option>
+        <option value="hongkong">香港</option>
+        <option value="international">国際（スイス拠点）</option>
+      </select>
+    </div>
+
+    <div id="activistList" class="card-grid"></div>
+  </main>
+
+  <script src="script2.js"></script>
+
+</body>
+</html>

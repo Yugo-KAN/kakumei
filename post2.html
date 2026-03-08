@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resistance Monitor - Post News</title>
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <h1>Resistance Monitor</h1>
+    <nav>
+      <a href="index.html" style="color: #d32f2f;">⬅ 過去の革命家へ</a>
+      <a href="index2.html">Map & News</a>
+      <a href="activists2.html">Activists</a>
+      <a href="post2.html" class="active">Post</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="text-align: center; border-bottom: none;">
+      <h2>📝 Post New Article</h2>
+      <p>活動家に関する新しいニュースやSNSの動向を記録します</p>
+    </div>
+
+    <div class="card" style="max-width: 600px; margin: 0 auto; padding: 40px;">
+      
+      <div style="margin-bottom: 25px;">
+        <label for="title" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-muted);">ニュースのタイトル <span style="color: #ff7b72;">*</span></label>
+        <input type="text" id="title" placeholder="例：抗議デモが首都で拡大" style="width: 100%; box-sizing: border-box;">
+      </div>
+
+      <div style="margin-bottom: 25px;">
+        <label for="activistSelect" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-muted);">関連する活動家 <span style="color: #ff7b72;">*</span></label>
+        <select id="activistSelect" style="width: 100%; box-sizing: border-box;">
+          <option value="">-- 活動家を選択してください --</option>
+          </select>
+      </div>
+
+      <div style="margin-bottom: 25px;">
+        <label for="content" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-muted);">内容</label>
+        <textarea id="content" rows="6" placeholder="ニュースの詳細や状況を記入してください..." style="width: 100%; box-sizing: border-box; resize: vertical;"></textarea>
+      </div>
+
+      <div style="margin-bottom: 35px;">
+        <label for="sns" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--text-muted);">関連リンク (ニュースURLやSNSなど)</label>
+        <input type="url" id="sns" placeholder="https://x.com/..." style="width: 100%; box-sizing: border-box;">
+      </div>
+
+      <button onclick="postArticle()" class="btn-primary" style="width: 100%; font-size: 1.1rem; padding: 15px;">投稿を保存する</button>
+      
+    </div>
+  </main>
+
+  <script src="script2.js"></script>
+
+</body>
+</html>

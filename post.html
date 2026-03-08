@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archivo Revolucionario - 記録を投稿</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* フォーム専用の調整スタイル */
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: var(--text-muted);
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(20, 20, 20, 0.8);
+      border: 1px solid var(--border-color);
+      color: #fff;
+    }
+    .form-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 40px;
+      background: var(--card-bg);
+      border: 1px solid var(--accent);
+      border-radius: 4px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.8);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watermark-bg"></div>
+
+  <header class="main-header">
+    <div class="logo-container">
+      <img src="Gebara.jpg" alt="Che Guevara Logo" class="site-logo">
+      <div>
+        <h1>Archivo Revolucionario</h1>
+        <span style="font-size: 0.8rem; color: #ccc; letter-spacing: 2px;">革命家と歴史の記録</span>
+      </div>
+    </div>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="activists.html">活動家一覧</a>
+      <a href="post.html" class="active">歴史を投稿</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header" style="text-align: center; margin-bottom: 40px; border:none;">
+      <h2 style="color: var(--accent); font-size: 2rem;">Añadir Registro</h2>
+      <p>新たな革命家、または歴史的な出来事をアーカイブに追加します</p>
+    </div>
+
+    <div class="form-container">
+      <div class="form-group">
+        <label for="postTitle">出来事のタイトル（例：キューバ革命） <span style="color: var(--accent);">*</span></label>
+        <input type="text" id="postTitle" placeholder="タイトルを入力">
+      </div>
+
+      <div class="form-group">
+        <label for="postName">中心人物・活動家名 <span style="color: var(--accent);">*</span></label>
+        <input type="text" id="postName" placeholder="例：フィデル・カストロ">
+      </div>
+
+      <div class="form-group">
+        <label for="postCountry">国・地域</label>
+        <input type="text" id="postCountry" placeholder="例：キューバ">
+      </div>
+
+      <div class="form-group">
+        <label for="postImage">画像URL（任意）</label>
+        <input type="url" id="postImage" placeholder="https://... (空欄の場合はデフォルト画像)">
+      </div>
+
+      <div class="form-group">
+        <label for="postDesc">歴史的背景・説明 <span style="color: var(--accent);">*</span></label>
+        <textarea id="postDesc" rows="6" placeholder="その人物や出来事の歴史的意義を記述してください..."></textarea>
+      </div>
+
+      <button onclick="postHistory()" class="btn-primary" style="width: 100%; font-size: 1.2rem; padding: 15px; border-radius: 2px;">アーカイブに保存する</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
