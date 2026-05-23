@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+    <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+  </head>
+  
+  <body style="margin: 0px; overflow: hidden;">
+    <a-scene embedded arjs>
+      
+      <!-- アセット管理空間で、事前に画像を読み込んでおく -->
+      <a-assets>
+        <img id="my-picture" src="Gebara.png">
+      </a-assets>
+      
+      <!-- HIROマーカーを検知した時 -->
+      <a-marker preset="hiro">
+        <!-- <a-image> タグを使い、画像を空間に配置する -->
+        <a-image 
+          src="#my-picture" 
+          position="0 0.5 0" 
+          rotation="-90 0 0" 
+          width="1" 
+          height="1">
+        </a-image>
+      </a-marker>
+      
+      <a-entity camera></a-entity>
+      
+    </a-scene>
+  </body>
+</html>
